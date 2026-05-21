@@ -1,0 +1,12 @@
+{
+  "name": "angularjs-react-migration",
+  "private": true,
+  "scripts": {
+    "legacy": "npx http-server legacy-app -p 3001 -c-1 --cors",
+    "react:install": "cd react-app && npm install",
+    "react:dev": "cd react-app && npm run dev",
+    "react:build": "cd react-app && npm run build",
+    "react:test": "cd react-app && npm test",
+    "react:lint": "cd react-app && npm run lint"
+  }
+}
