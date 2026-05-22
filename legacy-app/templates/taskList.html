@@ -1,0 +1,118 @@
+<div class="page-container task-list-page">
+  <div class="page-header">
+    <h1>Tasks</h1>
+    <span class="task-count" ng-if="!loading">{{ filteredTasks.length }} of {{ tasks.length }} tasks</span>
+  </div>
+
+  <div class="loading-spinner" ng-if="loading">
+    <div class="spinner"></div>
+    <p>Loading tasks...</p>
+  </div>
+
+  <div class="alert alert-error" ng-if="error">{{ error }}</div>
+
+  <div ng-if="!loading && !error">
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <input type="text"
+               ng-model="searchQuery"
+               placeholder="Search tasks..."
+               class="search-input" />
+      </div>
+
+      <div class="filter-group">
+        <label>Status:</label>
+        <select ng-model="selectedStatus" ng-options="s as (s | statusLabel) for s in statuses" class="filter-select">
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Priority:</label>
+        <select ng-model="selectedPriority" class="filter-select">
+          <option ng-repeat="p in priorities" value="{{ p }}">{{ p | capitalize }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Category:</label>
+        <select ng-model="selectedCategory" class="filter-select">
+          <option ng-repeat="c in categories" value="{{ c }}">{{ c | capitalize }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Bulk Actions -->
+    <div class="bulk-actions" ng-if="selectedTasks.length > 0">
+      <span>{{ selectedTasks.length }} selected</span>
+      <button class="btn btn-sm" ng-click="bulkUpdateStatus('todo')">Mark To Do</button>
+      <button class="btn btn-sm" ng-click="bulkUpdateStatus('in-progress')">Mark In Progress</button>
+      <button class="btn btn-sm" ng-click="bulkUpdateStatus('done')">Mark Done</button>
+    </div>
+
+    <!-- Task Table -->
+    <div class="task-table-container">
+      <table class="task-table">
+        <thead>
+          <tr>
+            <th class="col-checkbox"></th>
+            <th class="col-title sortable" ng-click="toggleSort('title')">
+              Title {{ getSortIcon('title') }}
+            </th>
+            <th class="col-status sortable" ng-click="toggleSort('status')">
+              Status {{ getSortIcon('status') }}
+            </th>
+            <th class="col-priority sortable" ng-click="toggleSort('priority')">
+              Priority {{ getSortIcon('priority') }}
+            </th>
+            <th class="col-assignee sortable" ng-click="toggleSort('assignee')">
+              Assignee {{ getSortIcon('assignee') }}
+            </th>
+            <th class="col-category">Category</th>
+            <th class="col-updated sortable" ng-click="toggleSort('updatedAt')">
+              Updated {{ getSortIcon('updatedAt') }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="task in filteredTasks"
+              ng-click="viewTask(task.id)"
+              ng-class="{ 'row-selected': isSelected(task.id) }"
+              class="task-row">
+            <td class="col-checkbox" ng-click="$event.stopPropagation()">
+              <input type="checkbox"
+                     ng-checked="isSelected(task.id)"
+                     ng-click="toggleTaskSelection(task.id)" />
+            </td>
+            <td class="col-title">
+              <div class="task-title-cell">
+                {{ task.title | truncate:60 }}
+                <span class="comment-count" ng-if="task.comments > 0">
+                  {{ task.comments }}
+                </span>
+              </div>
+            </td>
+            <td class="col-status">
+              <span class="status-pill" ng-class="getStatusClass(task.status)">
+                {{ task.status | statusLabel }}
+              </span>
+            </td>
+            <td class="col-priority">
+              <priority-badge level="{{ task.priority }}"></priority-badge>
+            </td>
+            <td class="col-assignee">{{ task.assignee }}</td>
+            <td class="col-category">{{ task.category }}</td>
+            <td class="col-updated">{{ task.updatedAt | timeAgo }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" ng-if="filteredTasks.length === 0">
+      <p>No tasks match your filters.</p>
+      <button class="btn" ng-click="selectedStatus = 'all'; selectedPriority = 'all'; selectedCategory = 'all'; searchQuery = ''">
+        Clear Filters
+      </button>
+    </div>
+  </div>
+</div>

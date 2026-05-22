@@ -1,0 +1,23 @@
+<div class="task-card" ng-class="{ 'selected': isSelected }">
+  <div class="card-header">
+    <div class="card-checkbox" ng-click="onSelect({ taskId: task.id }); $event.stopPropagation()">
+      <input type="checkbox" ng-checked="isSelected" />
+    </div>
+    <priority-badge level="{{ task.priority }}"></priority-badge>
+  </div>
+
+  <div class="card-body" ng-click="onViewDetail({ taskId: task.id })">
+    <h3 class="card-title">{{ task.title | truncate:45 }}</h3>
+    <p class="card-description">{{ task.description | truncate:80 }}</p>
+  </div>
+
+  <div class="card-footer">
+    <span class="status-pill" ng-class="{
+      'status-todo': task.status === 'todo',
+      'status-in-progress': task.status === 'in-progress',
+      'status-done': task.status === 'done'
+    }">{{ task.status | statusLabel }}</span>
+    <span class="card-assignee">{{ task.assignee }}</span>
+    <span class="card-time">{{ task.updatedAt | timeAgo }}</span>
+  </div>
+</div>

@@ -1,0 +1,104 @@
+<div class="page-container dashboard">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="greeting" ng-if="dash.currentUser">
+      Welcome back, {{ dash.currentUser.name }}
+    </p>
+  </div>
+
+  <div class="loading-spinner" ng-if="dash.loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <div class="alert alert-error" ng-if="dash.error">
+    {{ dash.error }}
+  </div>
+
+  <div ng-if="!dash.loading && !dash.error">
+    <!-- Stat Cards -->
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-value">{{ dash.stats.total }}</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card stat-card-warning">
+        <div class="stat-value">{{ dash.stats.todo }}</div>
+        <div class="stat-label">To Do</div>
+      </div>
+      <div class="stat-card stat-card-info">
+        <div class="stat-value">{{ dash.stats.inProgress }}</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card stat-card-success">
+        <div class="stat-value">{{ dash.stats.done }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card stat-card-danger" ng-if="dash.stats.critical > 0">
+        <div class="stat-value">{{ dash.stats.critical }}</div>
+        <div class="stat-label">Critical</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="completion-section">
+      <h2>Overall Completion</h2>
+      <div class="progress-bar-container">
+        <div class="progress-bar" ng-style="{ width: dash.getCompletionRate() + '%' }">
+          {{ dash.getCompletionRate() }}%
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Category Breakdown -->
+      <div class="dashboard-panel">
+        <h2>By Category</h2>
+        <div class="category-list">
+          <div class="category-item" ng-repeat="cat in dash.categoryBreakdown">
+            <span class="category-name">{{ cat.name }}</span>
+            <span class="category-count">{{ cat.count }}</span>
+            <div class="category-bar">
+              <div class="category-bar-fill"
+                   ng-style="{ width: (cat.count / dash.stats.total * 100) + '%' }">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="dashboard-panel">
+        <h2>Recent Activity</h2>
+        <div class="activity-list">
+          <div class="activity-item" ng-repeat="task in dash.recentTasks">
+            <div class="activity-title">
+              <a href="#/tasks/{{ task.id }}">{{ task.title | truncate:50 }}</a>
+            </div>
+            <div class="activity-meta">
+              <priority-badge level="{{ task.priority }}"></priority-badge>
+              <span class="activity-time">{{ task.updatedAt | timeAgo }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Workload -->
+      <div class="dashboard-panel">
+        <h2>Team Workload</h2>
+        <div class="team-list">
+          <div class="team-member" ng-repeat="member in dash.teamMembers">
+            <div class="member-avatar">{{ member.name.charAt(0) }}</div>
+            <div class="member-info">
+              <div class="member-name">{{ member.name }}</div>
+              <div class="member-stats">
+                <span class="member-active">{{ member.active }} active</span>
+                <span class="member-completed">{{ member.completed }} done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

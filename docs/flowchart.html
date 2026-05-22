@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AngularJS to React Migration — Demo Flow</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #2d3436;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0984e3, #6c5ce7);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .diagram-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .legend {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 24px 30px;
+      margin-bottom: 30px;
+    }
+
+    .legend h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+      color: #2d3436;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .legend-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .icon-trigger { background: #0984e3; }
+    .icon-analysis { background: #6c5ce7; }
+    .icon-migration { background: #00b894; }
+    .icon-validation { background: #e17055; }
+    .icon-output { background: #fdcb6e; color: #2d3436; }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #b2bec3;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AngularJS to React Migration</h1>
+    <p>Live Demo Flow — Devin migrates a legacy dashboard end-to-end</p>
+  </div>
+
+  <div class="container">
+    <div class="diagram-card">
+      <div class="mermaid">
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#0984e3', 'primaryTextColor': '#fff', 'primaryBorderColor': '#0770c2', 'lineColor': '#636e72', 'secondaryColor': '#6c5ce7', 'tertiaryColor': '#f5f6fa', 'edgeLabelBackground': '#fff'}, 'flowchart': {'useMaxWidth': false, 'htmlLabels': false, 'padding': 20, 'nodeSpacing': 30, 'rankSpacing': 40}}}%%
+flowchart TD
+  REPO[Legacy AngularJS Repo]
+  PROMPT[Prompt Devin]
+  ANALYZE[Analyze Codebase]
+  PLAN[Create Migration Plan]
+
+  CONTROLLERS[Migrate Controllers]
+  SERVICES[Migrate Services]
+  ROUTING[Migrate Routing]
+  DIRECTIVES[Migrate Directives]
+  FILTERS[Convert Filters]
+
+  BUILD[Run Vite Build]
+  FIX_BUILD[Fix Build Errors]
+  TEST[Run Test Suite]
+  FIX_TESTS[Fix Failing Tests]
+
+  PR[Open PR with Proof]
+  REVIEW[Human Reviews PR]
+
+  REPO --> PROMPT
+  PROMPT --> ANALYZE
+  ANALYZE --> PLAN
+
+  PLAN --> CONTROLLERS
+  CONTROLLERS --> SERVICES
+  SERVICES --> ROUTING
+  ROUTING --> DIRECTIVES
+  DIRECTIVES --> FILTERS
+
+  FILTERS --> BUILD
+  BUILD -->|Errors| FIX_BUILD
+  FIX_BUILD --> BUILD
+  BUILD -->|Success| TEST
+  TEST -->|Failures| FIX_TESTS
+  FIX_TESTS --> TEST
+  TEST -->|Pass| PR
+  PR --> REVIEW
+
+  style REPO fill:#f5f6fa,stroke:#636e72,color:#2d3436
+  style PROMPT fill:#0984e3,stroke:#0770c2,color:#fff
+  style ANALYZE fill:#6c5ce7,stroke:#5b4cc4,color:#fff
+  style PLAN fill:#6c5ce7,stroke:#5b4cc4,color:#fff
+  style CONTROLLERS fill:#00b894,stroke:#00a381,color:#fff
+  style SERVICES fill:#00b894,stroke:#00a381,color:#fff
+  style ROUTING fill:#00b894,stroke:#00a381,color:#fff
+  style DIRECTIVES fill:#00b894,stroke:#00a381,color:#fff
+  style FILTERS fill:#00b894,stroke:#00a381,color:#fff
+  style BUILD fill:#e17055,stroke:#c0604a,color:#fff
+  style FIX_BUILD fill:#e17055,stroke:#c0604a,color:#fff
+  style TEST fill:#e17055,stroke:#c0604a,color:#fff
+  style FIX_TESTS fill:#e17055,stroke:#c0604a,color:#fff
+  style PR fill:#fdcb6e,stroke:#d4a84e,color:#2d3436
+  style REVIEW fill:#fdcb6e,stroke:#d4a84e,color:#2d3436
+      </div>
+    </div>
+
+    <div class="legend">
+      <h2>Legend</h2>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-icon icon-trigger">1</div>
+          <div><strong>Trigger</strong> — Presenter prompts Devin with the migration task against the legacy AngularJS repo.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon icon-analysis">2</div>
+          <div><strong>Analysis</strong> — Devin reads all controllers, services, directives, filters, and templates to understand the app structure.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon icon-migration">3</div>
+          <div><strong>Migration</strong> — Each AngularJS concept is converted to its React equivalent: controllers to components, services to hooks, ngRoute to React Router, directives to components, filters to utility functions.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon icon-validation">4</div>
+          <div><strong>Validation</strong> — Devin runs the Vite build and test suite, iterating on any failures until everything passes clean.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon icon-output">5</div>
+          <div><strong>Output</strong> — Devin opens a PR with the migrated React app, including before/after screenshots as visual proof of parity.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      AngularJS to React Migration Demo &mdash; Powered by Devin
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      flowchart: {
+        htmlLabels: false,
+        curve: 'basis',
+        useMaxWidth: false
+      }
+    });
+  </script>
+</body>
+</html>

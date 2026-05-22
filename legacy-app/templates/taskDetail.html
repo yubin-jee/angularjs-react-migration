@@ -1,0 +1,141 @@
+<div class="page-container task-detail-page">
+  <div class="loading-spinner" ng-if="detail.loading">
+    <div class="spinner"></div>
+    <p>Loading task...</p>
+  </div>
+
+  <div class="alert alert-error" ng-if="detail.error">{{ detail.error }}</div>
+
+  <div ng-if="!detail.loading && !detail.error && detail.task">
+    <!-- Header -->
+    <div class="detail-header">
+      <button class="btn btn-back" ng-click="detail.goBack()">&larr; Back to Tasks</button>
+      <div class="detail-actions" ng-if="!detail.editing">
+        <button class="btn btn-primary" ng-click="detail.startEditing()">Edit</button>
+      </div>
+    </div>
+
+    <!-- View Mode -->
+    <div class="detail-content" ng-if="!detail.editing">
+      <div class="detail-title-row">
+        <h1>{{ detail.task.title }}</h1>
+        <priority-badge level="{{ detail.task.priority }}"></priority-badge>
+      </div>
+
+      <div class="detail-meta">
+        <span class="status-pill" ng-class="{
+          'status-todo': detail.task.status === 'todo',
+          'status-in-progress': detail.task.status === 'in-progress',
+          'status-done': detail.task.status === 'done'
+        }">{{ detail.task.status | statusLabel }}</span>
+        <span class="meta-separator">|</span>
+        <span class="meta-item">{{ detail.task.category }}</span>
+        <span class="meta-separator">|</span>
+        <span class="meta-item">Assigned to <strong>{{ detail.task.assignee }}</strong></span>
+      </div>
+
+      <div class="detail-description">
+        <h3>Description</h3>
+        <p>{{ detail.task.description }}</p>
+      </div>
+
+      <!-- Progress -->
+      <div class="detail-progress" ng-if="detail.task.subtasks">
+        <h3>Subtasks</h3>
+        <div class="progress-bar-container">
+          <div class="progress-bar" ng-style="{ width: detail.getProgressPercent() + '%' }">
+            {{ detail.task.subtasks.completed }} / {{ detail.task.subtasks.total }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Due Date -->
+      <div class="detail-due" ng-if="detail.task.dueDate">
+        <h3>Due Date</h3>
+        <p ng-class="{ 'overdue': detail.isOverdue() }">
+          {{ detail.task.dueDate | date:'mediumDate' }}
+          <span ng-if="detail.getDaysUntilDue() > 0">({{ detail.getDaysUntilDue() }} days remaining)</span>
+          <span ng-if="detail.isOverdue()" class="overdue-label">OVERDUE</span>
+        </p>
+      </div>
+
+      <!-- Tags -->
+      <div class="detail-tags" ng-if="detail.task.tags.length > 0">
+        <h3>Tags</h3>
+        <span class="tag" ng-repeat="tag in detail.task.tags">{{ tag }}</span>
+      </div>
+
+      <!-- Status Actions -->
+      <div class="detail-status-actions">
+        <h3>Change Status</h3>
+        <div class="status-buttons">
+          <button class="btn btn-sm" ng-click="detail.updateStatus('todo')"
+                  ng-disabled="detail.task.status === 'todo'">To Do</button>
+          <button class="btn btn-sm" ng-click="detail.updateStatus('in-progress')"
+                  ng-disabled="detail.task.status === 'in-progress'">In Progress</button>
+          <button class="btn btn-sm" ng-click="detail.updateStatus('done')"
+                  ng-disabled="detail.task.status === 'done'">Done</button>
+        </div>
+      </div>
+
+      <!-- Timestamps -->
+      <div class="detail-timestamps">
+        <span>Created {{ detail.task.createdAt | timeAgo }}</span>
+        <span class="meta-separator">|</span>
+        <span>Updated {{ detail.task.updatedAt | timeAgo }}</span>
+        <span class="meta-separator">|</span>
+        <span>{{ detail.task.comments }} comments</span>
+      </div>
+    </div>
+
+    <!-- Edit Mode -->
+    <div class="detail-edit" ng-if="detail.editing">
+      <h2>Edit Task</h2>
+      <form class="edit-form" name="taskEditForm">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" ng-model="detail.editForm.title"
+                 class="form-input" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" ng-model="detail.editForm.description"
+                    class="form-input form-textarea" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" ng-model="detail.editForm.status" class="form-input">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" ng-model="detail.editForm.priority" class="form-input">
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="assignee">Assignee</label>
+          <input type="text" id="assignee" ng-model="detail.editForm.assignee"
+                 class="form-input" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" ng-click="detail.saveChanges()">Save Changes</button>
+          <button class="btn" ng-click="detail.cancelEditing()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="page-container settings-page">
+  <div class="page-header">
+    <h1>Settings</h1>
+  </div>
+
+  <div class="settings-sections">
+    <!-- Profile -->
+    <div class="settings-section">
+      <h2>Profile</h2>
+      <div class="form-group">
+        <label>Display Name</label>
+        <input type="text" ng-model="settings.displayName" class="form-input" readonly />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" ng-model="settings.email" class="form-input" readonly />
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="settings-section">
+      <h2>Notifications</h2>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.notifications.email" />
+          Email notifications
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.notifications.browser" />
+          Browser notifications
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.notifications.taskAssigned" />
+          Notify when task is assigned to me
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.notifications.taskCompleted" />
+          Notify when assigned task is completed
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.notifications.commentAdded" />
+          Notify on new comments
+        </label>
+      </div>
+    </div>
+
+    <!-- Display -->
+    <div class="settings-section">
+      <h2>Display</h2>
+      <div class="form-group">
+        <label>Tasks per page</label>
+        <select ng-model="settings.display.tasksPerPage" class="form-input">
+          <option ng-repeat="n in pageSizeOptions" value="{{ n }}">{{ n }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Default view</label>
+        <select ng-model="settings.display.defaultView" class="form-input">
+          <option ng-repeat="v in viewOptions" value="{{ v }}">{{ v | capitalize }}</option>
+        </select>
+      </div>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.display.showCompletedTasks" />
+          Show completed tasks
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" ng-model="settings.display.compactMode" />
+          Compact mode
+        </label>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="settings-section">
+      <h2>Theme</h2>
+      <div class="theme-selector">
+        <label class="radio-label" ng-repeat="t in themes">
+          <input type="radio" ng-model="settings.theme" value="{{ t }}" name="theme" />
+          {{ t | capitalize }}
+        </label>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="settings-actions">
+      <button class="btn btn-primary" ng-click="saveSettings()" ng-disabled="saving">
+        {{ saving ? 'Saving...' : 'Save Settings' }}
+      </button>
+      <button class="btn" ng-click="resetDefaults()">Reset to Defaults</button>
+      <span class="save-success" ng-if="saved">Settings saved!</span>
+    </div>
+  </div>
+</div>

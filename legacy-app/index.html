@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="taskFlowApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Project Dashboard</title>
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <h2>TaskFlow</h2>
+        <span>Project Dashboard</span>
+      </div>
+      <ul class="nav-list">
+        <li>
+          <a href="#/dashboard" ng-class="{ active: isActive('/dashboard') }">
+            <span class="nav-icon">&#9633;</span> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#/tasks" ng-class="{ active: isActive('/tasks') }">
+            <span class="nav-icon">&#9776;</span> Tasks
+          </a>
+        </li>
+        <li>
+          <a href="#/settings" ng-class="{ active: isActive('/settings') }">
+            <span class="nav-icon">&#9881;</span> Settings
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <div ng-view></div>
+    </div>
+
+    <!-- Notification Toast (driven by $rootScope) -->
+    <div class="notification-toast"
+         ng-if="activeNotification"
+         ng-class="activeNotification.type">
+      <span>{{ activeNotification.icon }}</span>
+      <span>{{ activeNotification.message }}</span>
+    </div>
+  </div>
+
+  <!-- AngularJS 1.8 from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-route/1.8.3/angular-route.min.js"></script>
+
+  <!-- App Module -->
+  <script src="app.js"></script>
+
+  <!-- Services -->
+  <script src="services/taskService.js"></script>
+  <script src="services/userService.js"></script>
+  <script src="services/notificationService.js"></script>
+
+  <!-- Controllers -->
+  <script src="controllers/dashboardController.js"></script>
+  <script src="controllers/taskListController.js"></script>
+  <script src="controllers/taskDetailController.js"></script>
+  <script src="controllers/settingsController.js"></script>
+
+  <!-- Directives -->
+  <script src="directives/taskCard.js"></script>
+  <script src="directives/priorityBadge.js"></script>
+
+  <!-- Filters -->
+  <script src="filters/customFilters.js"></script>
+
+  <!-- Nav helper (inline — small enough to not warrant a file) -->
+  <script>
+    app.run(['$rootScope', '$location', function ($rootScope, $location) {
+      $rootScope.isActive = function (path) {
+        return $location.path().indexOf(path) === 0;
+      };
+    }]);
+  </script>
+</body>
+</html>
